@@ -1,0 +1,14 @@
+.member-account .flow-panel,.member-account .brand-spot,.member-account .usage-note,.member-account .access-form>img{display:none}
+.member-account .access-stage{display:block;max-width:1040px}.member-account .access-form{max-width:none;padding:clamp(20px,5vw,56px)}
+.member-account .access-form>h2{margin:0}.member-account #account-status{margin:6px 0 12px}.member-account #logout{margin-left:18px}
+.settings-nav{display:flex;flex-wrap:wrap;gap:6px;margin:26px 0 18px;border-bottom:1px solid var(--seam);padding-bottom:8px}
+.settings-nav a{color:var(--muted);padding:8px 12px;text-decoration:none;border-radius:8px}.settings-nav a[aria-current]{background:var(--tint);color:var(--ink);box-shadow:inset 0 -2px #329877}
+.settings-panel h3,#account-center>h3{font-size:1.45rem;margin:16px 0}.settings-panel h4{font-size:1.1rem;margin:0 0 16px}.settings-panel dt{color:var(--muted);font-size:.83rem}.settings-panel dd{margin:4px 0 16px;overflow-wrap:anywhere}
+.security-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:18px}.security-grid>section{border:1px solid var(--seam);border-radius:16px;padding:20px}
+#account-center input{display:block;margin:5px 0 12px}.settings-panel button,#challenge button{width:auto}.settings-panel pre,.settings-panel code{display:block;white-space:pre-wrap;overflow-wrap:anywhere}.settings-panel ul{padding-left:1.2rem}
+
+#footer-admin[hidden]{display:none!important}#footer-admin{font-size:.85rem;text-underline-offset:3px}#footer-admin[aria-current]{font-weight:700}
+
+.access-form .social-button{min-height:44px;width:100%;margin:0 0 18px;text-align:center;border:1px solid var(--seam);border-radius:10px;background:var(--surface);color:var(--ink);font-weight:650}
+
+.access-form .social-button{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:10px}.social-button img{object-fit:contain;background:transparent}.access-form .social-button[hidden]{display:none}

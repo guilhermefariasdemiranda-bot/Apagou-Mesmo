@@ -1,0 +1,14 @@
+@keyframes enter-scene{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes open-belle{from{opacity:0;transform:translateY(14px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes trace-light{from{transform:translateX(-15px);opacity:.35}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.cover-copy,.intro,.intake,.workspace{animation:enter-scene .45s ease-out both}
+.replay{animation:enter-scene .6s .06s backwards}.film-row{animation:trace-light .35s ease-out backwards}.film-row:nth-child(2){animation-delay:.06s}.film-row:nth-child(3){animation-delay:.12s}
+.destinations a{animation:enter-scene .5s ease-out backwards;transition:transform .2s,box-shadow .2s}.destinations a:nth-child(2){animation-delay:.08s}.destinations a:nth-child(3){animation-delay:.16s}
+.destinations a:hover{transform:translateY(-4px);box-shadow:0 12px 32px -20px #46249c}
+.belle-panel[open]{animation:open-belle .24s ease-out;transform-origin:bottom right}.bubble:last-child{animation:enter-scene .2s ease-out}
+.belle-launch,.cta{transition:transform .18s,box-shadow .18s}.belle-launch:hover,.cta:hover{transform:translateY(-2px)}
+}
+.belle-mode{font-size:.84rem;color:#4e405c;padding:6px 18px;background:#f1edf8}.belle-mode select{display:inline-block;width:auto;margin-left:8px}
+
+#welcome-belle{width:auto;background:white;color:#42319a;border:1px solid #afa1d6;border-radius:10px;padding:12px 18px}

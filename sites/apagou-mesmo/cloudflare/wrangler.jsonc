@@ -1,0 +1,29 @@
+{
+  "name": "apagoumesmo",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-06-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "ai": {"binding":"AI"},
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "html_handling": "none",
+    "run_worker_first": true
+  },
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "d1_databases": [
+    {
+      "binding": "ACCOUNTS",
+      "database_name": "apagoumesmo-contas",
+      "database_id": "2aada39c-87da-4cf3-8a35-4f568741a503"
+    }
+  ],
+  "triggers": {
+    "crons": [
+      "17 4 * * *"
+    ]
+  }
+}

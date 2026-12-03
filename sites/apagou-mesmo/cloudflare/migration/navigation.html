@@ -1,0 +1,28 @@
+<script>
+(() => {
+  if (location.hostname !== "apagoumesmo.netlify.app" || window !== window.top) return;
+  if (!/^\/(?:index\.html|(?:conta|conhecer|oficina|investigar|conferir|evidencias|guia|administrador)(?:\/(?:index\.html)?)?)?$/.test(location.pathname)) return;
+  const site = "https://apagoumesmo.pages.dev";
+  const destination = location.pathname + location.search + location.hash;
+  document.documentElement.style.visibility = "hidden";
+  const token = /(?:^|;\s*)nf_jwt=([A-Za-z0-9_.-]+)/.exec(document.cookie)?.[1];
+  if (!token || location.hash.includes("=")) {
+    location.replace(site + destination);
+    return;
+  }
+  const submit = () => {
+    const form = document.createElement("form");
+    form.method = "post";
+    form.action = site + "/api/account/move";
+    for (const [name,value] of Object.entries({token,destination})) {
+      const field = document.createElement("input");
+      field.type = "hidden"; field.name = name; field.value = value;
+      form.append(field);
+    }
+    document.body.append(form);
+    form.submit();
+  };
+  if (document.body) submit();
+  else document.addEventListener("DOMContentLoaded", submit, {once:true});
+})();
+</script>

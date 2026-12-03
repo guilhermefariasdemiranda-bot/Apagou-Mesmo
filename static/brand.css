@@ -1,0 +1,42 @@
+:root{--brand-blue:#145ee8;--brand-ink:#07121c;--brand-green:#67f7a5;--green:#1866db;--line:#d0dce4;color:var(--brand-ink);background:#f4f8fa}
+body{background:linear-gradient(145deg,#f6faff,#f5f8f7 70%)}header{background:#06121b;border-color:#203341}header nav a[aria-current]{background:#193b62;color:#e7f3ff}header nav a:hover{background:#14304c}.brand-icon{width:39px;height:39px}.bar .brand{gap:9px}
+.cover-copy em,h1 span,.eyebrow,.destinations small{color:#1152bd}.cover-copy h1{font-size:clamp(48px,6.7vw,92px);letter-spacing:-.078em}.landing{gap:5%;padding:clamp(35px,5vw,75px) 0}
+.signal-art{position:relative;isolation:isolate;display:grid;place-items:center;aspect-ratio:1.65;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 60% 45%,#12375c,#06131f 75%);border:1px solid #183349}
+.signal-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#5586ac22 1px,transparent 1px),linear-gradient(90deg,#5586ac22 1px,transparent 1px);background-size:28px 28px;mask-image:linear-gradient(125deg,transparent,#000)}
+.signal-art svg{width:57%;height:78%;z-index:1;filter:drop-shadow(0 12px 16px #0006)}
+.signal-art:after{content:"";position:absolute;inset:18% -20%;height:1px;background:linear-gradient(90deg,transparent,#51f5a877,transparent);transform:rotate(-26deg);box-shadow:0 75px 0 #77b8ff29}
+.cta,button.primary,.belle-send{background:#1458cb;border-color:#1458cb;color:white}.cta:hover,button.primary:hover:enabled,.belle-send:hover:enabled{background:#09439d}
+a,#welcome-belle,.belle-guide{color:#124f94}#welcome-belle{border-color:#9ebbcf}.destinations a::before{background:#2f79ff}.destinations a:nth-child(2)::before{background:#158858}.destinations a:nth-child(3)::before{background:#17374f}.destinations a:hover{border-color:#6195d0}
+.belle-top,#trace,.belle-launch{background:linear-gradient(120deg,#07131b,#113452);color:white}.belle-avatar{background:#67f7a5;color:#06281c}.belle-close{background:#193b52;border-color:#547484}.belle-top span,.trace-label{color:#ccebf8}.belle-mode,.bubble.user,#notice{background:#e7f2ff}.belle-panel{background:#f8fbfd;border-color:#b9cedc}.bubble strong{color:#176283}.belle-mode select{max-width:65%}
+footer.wrap{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}.lang-switch{display:flex;align-items:center;gap:8px}.lang-switch select{margin:0}
+@keyframes settle-stack{from{transform:translateY(-16px);opacity:0}to{transform:none;opacity:1}}
+@keyframes verify-draw{from{stroke-dashoffset:52}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:no-preference){.signal-art .layer{animation:settle-stack .65s cubic-bezier(.2,.8,.25,1) backwards}.signal-art .middle{animation-delay:.13s}.signal-art .top{animation-delay:.24s}.signal-art .check{stroke-dasharray:52;animation:verify-draw .55s .66s ease-out backwards}.signal-art:hover .check{filter:drop-shadow(0 0 3px #67f7a5)}.destinations a:focus-visible,.destinations a:hover{transform:translateY(-5px);box-shadow:0 16px 30px -22px #1458cb}.belle-launch:hover{box-shadow:0 0 0 4px #72eead44}}
+@media(max-width:760px){.signal-art{aspect-ratio:2.5}.cover-copy h1{font-size:clamp(40px,10vw,65px)}}
+
+/* Diagrama animado: o traço segue a camada enquanto os cartões flutuam. */
+.signal-art .contour {fill:none;stroke:#72f8ab;stroke-width:1.4;stroke-dasharray:12 88;stroke-linecap:round}
+.signal-art .assembly {transform-box:fill-box;transform-origin:center}
+.signal-art .halo {fill:none;stroke:#57d3ff;stroke-width:.35;opacity:.5}
+.motion-toggle {position:absolute;z-index:2;right:14px;bottom:12px;display:grid;place-items:center;width:38px;height:38px;margin:0;padding:0;border:1px solid #5585a1;border-radius:50%;background:#071a2a;color:#c5f9df}
+.motion-toggle[hidden]{display:none}.motion-toggle:hover:enabled{background:#193b51}
+.motion-toggle::before{content:"";width:8px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.motion-toggle[aria-pressed=true]::before{width:0;height:0;border:0;border-left:9px solid currentColor;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@keyframes layer-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes verify-flow {to{stroke-dashoffset:-100}}
+@keyframes scan-wave {0%{transform:scale(.86);opacity:0}25%{opacity:.55}100%{transform:scale(1.12);opacity:0}}
+@keyframes rise-result {from{opacity:.2;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:no-preference){
+  @view-transition {navigation:auto}
+  ::view-transition-old(root){animation-duration:.15s}
+  ::view-transition-new(root){animation:rise-result .28s ease-out}
+  .signal-art svg{transform:perspective(550px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+  .signal-art .assembly{animation:layer-float 4.8s ease-in-out infinite}
+  .signal-art .assembly.middle-float{animation-delay:-.65s}.signal-art .assembly.top-float{animation-delay:-1.3s}
+  .signal-art .contour{animation:verify-flow 3.6s linear infinite}
+  .signal-art .halo{transform-origin:45px 43px;animation:scan-wave 4.8s ease-out infinite}
+  .signal-art[data-playing=false] *{animation-play-state:paused}
+  #result:not([hidden]),.card,.event[open] section,.card details[open] pre{animation:rise-result .32s ease-out backwards}
+  .card:nth-child(2){animation-delay:60ms}.card:nth-child(3){animation-delay:120ms}
+}
+@media(prefers-reduced-motion:reduce){.contour,.halo,.motion-toggle{display:none}}

@@ -1,0 +1,28 @@
+#trace { margin-top: 24px; border: 1px solid #234b40; background: #14362e; color: #f1f8ef; border-radius: 12px; overflow: hidden; }
+.trace-head, .trace-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 20px; }
+.trace-label, #trace-person, #trace-case { font: 12px/1.45 Consolas, monospace; }
+.trace-label { color: #bddfaa; letter-spacing: .08em; }
+#trace-title { margin: 6px 0 0; }
+#trace-person { border: 1px solid #658778; border-radius: 5px; padding: 5px 9px; white-space: nowrap; }
+.trace-help { margin: -10px 20px 14px; color: #d0e4d7; font-size: 14px; }
+.trace-scroll { overflow-x: auto; }
+.trace-scroll:focus-visible { outline: 3px solid #c8e8ac; outline-offset: -3px; }
+#trace table { width: 100%; border-collapse: collapse; font-size: 14px; }
+#trace th, #trace td { padding: 8px; border-bottom: 1px solid #406355; text-align: left; }
+#trace th:first-child { padding-left: 20px; }
+#trace thead { background: #21483d; color: #cee3d6; font: 12px Consolas, monospace; }
+#trace small { display: block; font-size: 11px; color: #c5dacc; font-weight: normal; margin-top: 2px; }
+#trace td button { white-space: nowrap; width: auto; padding: 6px 9px; font: 13px Consolas, monospace; border: 1px solid transparent; margin: 0; }
+#trace .measured { color: #d8f3db; background: #285241; }
+#trace .divergent { color: #482500; background: #ffd095; }
+#trace .unread { color: #f4ebff; background: #59496c; }
+#trace button:hover, #trace button:focus-visible { border-color: white; text-decoration: underline; }
+.trace-foot { padding: 12px 20px; flex-wrap: wrap; }
+#export { width: auto; color: #e1f1e1; background: transparent; border-color: #769587; }
+dialog { width: min(480px, 92vw); max-height: 85vh; border: 1px solid #a4b4ab; color: #183729; border-radius: 12px; padding: 24px; }
+dialog::backdrop { background: rgb(9 31 24 / .66); }
+dialog form { float: right; margin: 0 0 12px 12px; }
+dialog h2 { clear: both; }
+#reading-body section { margin-top: 15px; padding: 14px; background: #eff4ed; border-radius: 6px; }
+#reading-body h3 { font-size: 14px; margin: 0 0 5px; }
+@media (max-width:640px) { .trace-head { align-items: flex-start; flex-direction: column; } #trace th, #trace td { padding: 7px 5px; } }

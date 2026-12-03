@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.900
+A field that changes type can break a pipeline. A deleted record can return with a backup. Apagou Mesmo helps you investigate these problems before they affect your users.
+
+00:00:16.000 --> 00:00:28.900
+Open the platform tour to explore examples without an account. To work with your own files, sign in with your email and password, then choose a tool from the home page.
+
+00:00:29.000 --> 00:00:44.900
+In Data profile, paste JSON events or open a file. Select Analyze. See which fields mix numbers and strings, how often a key is missing, and how many values are null.
+
+00:00:45.000 --> 00:01:00.900
+In Check CSV, select your incoming batch and exclusion list. Choose the identifier column and delimiter. Check blocked rows, resolve entries that need review, then download the filtered copy.
+
+00:01:01.000 --> 00:01:17.900
+In Investigate, prepare the sample scenario and run an incomplete deletion. See which sources still hold the record. Compare a normal restore with a protected restore.
+
+00:01:18.000 --> 00:01:34.900
+In Evidence, choose a person and open a cell. Compare the readings before and after an operation. A missing reading needs investigation. You can also export the history as JSON.
+
+00:01:35.000 --> 00:01:48.900
+Open the Guide to explore the operations, or ask Belle from any tool. Guide mode explains the results. Pick a sample and try it yourself.

@@ -1,0 +1,15 @@
+.newsroom{max-width:70rem;padding-block:2rem 4rem}
+.newsroom h1{font-size:clamp(2.2rem,6vw,4.3rem);letter-spacing:-.055em;line-height:1.05;margin:1.25rem 0 .65rem}
+.edition-nav,#filters{display:flex;gap:.45rem;flex-wrap:wrap}
+.edition-nav{border-bottom:1px solid var(--seam);padding-bottom:.7rem}
+.edition-nav a,#filters button{color:var(--ink);background:transparent;border:1px solid transparent;border-radius:.55rem;padding:.55rem .85rem;text-decoration:none;width:auto}
+.edition-nav [aria-current=page],#filters [aria-pressed=true]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+#edition-date,#stories small{color:var(--muted)}#filters{margin:1.4rem 0}
+#stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#stories article{border:1px solid var(--seam);border-radius:1rem;padding:1.4rem;background:var(--surface)}
+#stories article:first-child{grid-column:1/-1;background:linear-gradient(115deg,#071c34,#0c3d41);color:#e8fff8;padding:clamp(1.4rem,4vw,3rem)}
+#stories article:first-child small{color:#b4e5e2}#stories article:first-child h2{font-size:clamp(1.65rem,4vw,2.8rem);max-width:32ch}
+#stories h2{font-size:1.25rem;line-height:1.25;margin:.75rem 0 1rem;color:inherit}
+#stories h2 a{color:inherit;text-decoration:none}#stories h2 a:hover{text-decoration:underline}#stories article p{font-size:.82rem;margin:0;font-weight:650;color:inherit}
+#quotes iframe{width:100%;height:365px;border:0}#market-links a{display:inline-block;padding:.4rem}.newsroom [hidden]{display:none!important}
+@media(max-width:650px){#stories{grid-template-columns:1fr}}

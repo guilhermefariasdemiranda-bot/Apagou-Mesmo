@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:15.900
+Um campo que muda de tipo pode quebrar um pipeline. Um cadastro excluído pode voltar com um backup. O Apagou Mesmo ajuda a investigar esses problemas antes que atinjam seus usuários.
+
+00:00:16.000 --> 00:00:28.900
+Em Conhecer a plataforma, explore os exemplos sem cadastro. Para usar seus arquivos, entre com e-mail e senha e escolha a ferramenta na tela inicial.
+
+00:00:29.000 --> 00:00:44.900
+Em Perfil de dados, cole eventos em JSON ou abra um arquivo. Clique em Analisar. Veja onde um campo mistura números e texto, quantas vezes está ausente e quantos valores são nulos.
+
+00:00:45.000 --> 00:01:00.900
+Em Conferir CSV, carregue o lote e a lista de exclusões. Escolha a coluna de identificação e o separador. Confira os bloqueios, revise as pendências e baixe a cópia filtrada.
+
+00:01:01.000 --> 00:01:17.900
+Em Investigar, prepare o cenário fictício de Ana e execute uma exclusão incompleta. Observe em quais fontes o cadastro permanece. Compare a restauração comum com a restauração protegida.
+
+00:01:18.000 --> 00:01:34.900
+Em Evidências, escolha a pessoa e abra uma célula. Compare a leitura anterior com a seguinte. Uma fonte sem leitura exige investigação. Você também pode exportar o histórico em JSON.
+
+00:01:35.000 --> 00:01:48.900
+Abra o Guia para consultar as operações ou pergunte à Belle dentro de cada ferramenta. O modo guia explica os resultados. Agora escolha um exemplo e experimente.

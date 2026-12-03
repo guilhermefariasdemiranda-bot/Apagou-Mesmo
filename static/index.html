@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><script src="/theme.js"></script><meta name="viewport" content="width=device-width, initial-scale=1"><title>Início · Apagou Mesmo?</title><link rel="icon" href="/brand.svg"><link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/trace.css"><link rel="stylesheet" href="/pages.css"><link rel="stylesheet" href="/studio.css"><script src="/belle.js" defer></script><link rel="stylesheet" href="/motion.css"><link rel="stylesheet" href="/brand.css"><script defer src="/language.js"></script><script defer src="/home.js"></script><link rel="stylesheet" href="/theme.css"><script defer src="/session-watch.js"></script><link rel="stylesheet" href="/home.css"><link rel="stylesheet" href="/conhecer/tour.css"><link rel="stylesheet" href="/experience.css"><script defer src="/experience.js"></script><script defer src="/workspace-usage.js"></script></head>
+<body><a class="skip" href="#conteudo">Pular para o conteúdo</a><header><div class="wrap bar"><a class="brand" href="/"><img class="brand-icon" src="/brand.svg" alt="" width="39" height="39"> Apagou Mesmo?</a><nav aria-label="Páginas"><a href="/" aria-current="page">Início</a><a href="/oficina/">Perfil de dados</a><a href="/conferir/">Conferir CSV</a><a href="/investigar/">Investigar</a><a href="/evidencias/">Evidências</a><a href="/guia/">Guia</a><a href="/conta/">Conta</a></nav></div></header>
+<main id="conteudo" class="wrap work-home" tabindex="-1">
+  <section class="work-hero" aria-labelledby="workspace-title">
+    <div class="work-intro">
+      <h1 id="workspace-title">Investigue o que<br><em>os dados contam.</em></h1><div class="lume-wrap"><button type="button" class="lume" aria-label="Dica de Lume" aria-expanded="false" aria-controls="lume-tip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 92" fill="none" aria-hidden="true">
+  <g class="lume-body" stroke-linejoin="round" stroke-width="2.4">
+    <path d="m14 58 38-19 43 16-37 26-44-17z" fill="#0a584e" stroke="#74eac1"/>
+    <path d="m13 47 38-19 44 18-38 25-44-18z" fill="#104d77" stroke="#70baff"/>
+    <path d="m15 31 37-18 42 15-37 22z" fill="#204f73" stroke="#9adaff"/>
+    <path d="m15 31 42 19 37-22-2 18-35 21-40-17z" fill="#092535" stroke="#73c8eb"/>
+    <path d="m42 25 11-5 10 4" stroke="#adffe3" stroke-linecap="round"/>
+    <g class="lume-eyes" fill="#a5ffda"><ellipse cx="33" cy="44" rx="3" ry="5"/><ellipse cx="48" cy="50" rx="3" ry="5"/></g>
+    <path class="lume-smile" d="M33 47q5 11 14 7" stroke="#a5ffda" stroke-linecap="round"/>
+    <path d="m76 49 7-4" stroke="#62cba8" stroke-linecap="round"/>
+  </g>
+</svg>
+</button><span id="lume-tip" hidden>Escolha uma ferramenta pelo resultado que deseja obter.</span></div>
+      <p>Inspecione eventos, filtre lotes e descubra onde um registro excluído reaparece.</p>
+      <div class="work-actions"><a class="film-link" href="#demonstracao">Ver o filme ↓</a><button type="button" id="welcome-belle" aria-haspopup="dialog"><span aria-hidden="true">✦</span> Conversar com Belle</button><a href="/guia/">Guia de campo <span aria-hidden="true">↗</span></a></div>
+    </div>
+    <section class="sample-box" aria-labelledby="sample-title">
+      <div class="sample-top"><h2 id="sample-title">Amostra interativa</h2><div class="sample-switch" role="group" aria-label="Formato da amostra"><button type="button" data-sample="json" aria-pressed="true">JSONL</button><button type="button" data-sample="csv" aria-pressed="false">CSV</button></div></div>
+      <div id="sample-json"><pre><code>{"id":"evt-01","ms":<b>28</b>}
+{"id":"evt-02","ms":<mark>"45"</mark>}
+{"id":"evt-03","ms":<b>31</b>}</code></pre><p><i aria-hidden="true"></i><span>O campo ms alterna entre número e texto.</span></p><a href="/oficina/">Inspecionar eventos →</a></div>
+      <div id="sample-csv" hidden><pre><code>id,nome
+<mark>P-001</mark>,Ana
+<b>P-002</b>,Bruno</code></pre><p><i aria-hidden="true"></i><span>P-001 também aparece na lista de exclusão.</span></p><a href="/conferir/">Conferir um lote →</a></div>
+    </section>
+  </section>
+  <section class="film brand-spot" id="demonstracao" aria-labelledby="film-title"><div><h2 id="film-title">E se o backup trouxer tudo de volta?</h2><p>Veja o caminho de um registro excluído em 13 segundos.</p></div><video controls loop playsinline muted preload="metadata" data-spot poster="/media/spot-pt.jpg" src="/media/spot-pt.mp4?v=2" aria-labelledby="film-title"></video></section><a class="tour-entry" href="/conhecer/">Conhecer a plataforma ↗</a><section class="tool-shelf" aria-labelledby="tools-title"><div class="shelf-head"><h2 id="tools-title">Ferramentas</h2>
+    <div class="shelf-filter" role="group" aria-label="Filtrar por tarefa"><button type="button" data-category="all" aria-pressed="true">Todas</button><button type="button" data-category="data" aria-pressed="false">Qualidade de dados</button><button type="button" data-category="state" aria-pressed="false">Falhas e restauração</button></div></div>
+    <div class="tool-list"><a class="work-tool" href="/oficina/" data-kind="data"><div class="tool-meta"><span class="tool-icon" aria-hidden="true">{ }</span><small>JSON / JSONL</small><span class="tool-arrow" aria-hidden="true">↗</span></div><h3>Inspecionar eventos</h3><p>Encontre chaves ausentes, valores nulos e mudanças de tipo em um payload ou log.</p></a>
+<a class="work-tool" href="/conferir/" data-kind="data"><div class="tool-meta"><span class="tool-icon" aria-hidden="true">≡</span><small>CSV</small><span class="tool-arrow" aria-hidden="true">↗</span></div><h3>Conferir importação</h3><p>Compare IDs com a lista de exclusões e baixe o lote filtrado.</p></a>
+<a class="work-tool" href="/investigar/" data-kind="state"><div class="tool-meta"><span class="tool-icon" aria-hidden="true">⟳</span><small>SQLITE · CSV · JSON</small><span class="tool-arrow" aria-hidden="true">↗</span></div><h3>Simular restauração</h3><p>Execute uma exclusão e compare o que acontece ao restaurar um backup com e sem proteção.</p></a>
+<a class="work-tool" href="/evidencias/" data-kind="state"><div class="tool-meta"><span class="tool-icon" aria-hidden="true">⌕</span><small>HISTÓRICO</small><span class="tool-arrow" aria-hidden="true">↗</span></div><h3>Examinar evidências</h3><p>Depois de simular, compare as leituras de cada fonte e abra o registro que explica a divergência.</p></a>
+</div></section></main><footer class="wrap"><span>Apagou Mesmo?</span><label class="lang-switch">Tema <select id="theme-choice"><option value="system">Sistema</option><option value="light">Claro</option><option value="dark">Escuro</option></select></label><label class="lang-switch">Idioma <select id="language"><option value="pt">Português</option><option value="en">English</option></select></label></footer></body></html>

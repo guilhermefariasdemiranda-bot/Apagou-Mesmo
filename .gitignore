@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.lab/
+*.py[cod]
+
+.belle/
+
+.wrangler/
+.netlify/
+.openai/
+node_modules/
+.env*
+.dev.vars*
+*.zip
