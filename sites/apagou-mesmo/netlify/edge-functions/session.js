@@ -1,5 +1,7 @@
 // Identity verifies the signed session before the CDN serves any application file.
 const publicFiles = new Set([
+  "/", "/index.html", "/platform.css", "/platform.js", "/platform-en.js", "/public-check.js", "/fonts/inter.woff2", "/lab/preflight.py",
+  "/vendor/py/pyodide.js", "/vendor/py/pyodide.asm.js", "/vendor/py/pyodide.asm.wasm", "/vendor/py/pyodide-lock.json", "/vendor/py/python_stdlib.zip",
   "/conhecer/backup-pt.mp4", "/conhecer/backup-en.mp4", "/conhecer/backup-pt.jpg", "/conhecer/backup-en.jpg",
   "/media/google-mark.png", "/api/workspace", "/experience.css", "/experience.js", "/media/spot-pt.mp4", "/media/spot-en.mp4", "/media/spot-pt.jpg", "/media/spot-en.jpg", "/conhecer", "/conhecer/", "/conhecer/index.html", "/conhecer/tour.js", "/conhecer/tour.css",
   "/conta/", "/conta", "/conta/index.html", "/conta/account.js", "/conta/settings.js","/conta/client.js", "/conta/signout.js", "/conta/settings.css", "/conta/identity-sdk.js", "/conta/flow.js",
@@ -30,7 +32,7 @@ export default async function session(request, context) {
     for (const [key,value] of Object.entries(privateHeaders)) protectedResponse.headers.set(key,value);
     return protectedResponse;
   }
-  const page = /^\/(?:index\.html)?$|^\/(?:oficina|guia|assinar|noticias|investigar|conferir|evidencias|administrador)(?:\/(?:index\.html)?)?$/.test(url.pathname);
+  const page = /^\/(?:index\.html)?$|^\/(?:painel|oficina|guia|assinar|noticias|investigar|conferir|evidencias|administrador)(?:\/(?:index\.html)?)?$/.test(url.pathname);
   if (page) {
     const login = new URL("/conta/", url.origin);
     login.searchParams.set("next", url.pathname + url.search);

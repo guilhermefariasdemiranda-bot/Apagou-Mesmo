@@ -153,3 +153,6 @@ main .guide-layout {display:block;max-width:52rem;margin:clamp(1rem,3vw,2.5rem) 
     text-underline-offset:.22em;
   }
 }
+
+@font-face{font-family:Inter;src:url("/fonts/inter.woff2") format("woff2");font-weight:100 900;font-display:swap}
+body,button,input,select,textarea{font-family:Inter,Arial,sans-serif}body>header{background:#101b2a}body>header nav a[aria-current=page]{background:#18463e;color:#d4ffe7}

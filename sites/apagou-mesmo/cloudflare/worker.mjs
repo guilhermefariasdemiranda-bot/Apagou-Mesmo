@@ -10,7 +10,7 @@ import session from "../netlify/edge-functions/session.js";
 const accountsOrigin = "https://apagoumesmo.netlify.app";
 const publicOrigin="https://apagoumesmo.pages.dev";
 const formerHost="apagoumesmo.guilherme-miranda.workers.dev";
-const page = /^\/(conta|conhecer|assinar|noticias|oficina|investigar|conferir|evidencias|guia|administrador)$/;
+const page = /^\/(painel|conta|conhecer|assinar|noticias|oficina|investigar|conferir|evidencias|guia|administrador)$/;
 const privateHeaders = {"Cache-Control":"private, no-store",Vary:"Cookie"};
 
 async function forwardAccountRequest(request, url) {
@@ -64,6 +64,7 @@ export default {
       url.protocol="https:";url.host=new URL(publicOrigin).host;
       return new Response(null,{status:307,headers:{Location:url.href,"Cache-Control":"no-store"}});
     }
+    if(url.pathname==="/" && url.searchParams.has("belle"))return Response.redirect(new URL("/painel/"+url.search,url),302);
     if(url.pathname==="/api/belle")return chat(request,env);
     if(url.pathname.startsWith("/api/account/")){
       if(["/api/account/move","/api/account/finish-move"].includes(url.pathname))return move(request,env,auth,member);

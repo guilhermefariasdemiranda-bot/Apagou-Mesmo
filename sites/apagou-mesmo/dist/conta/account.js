@@ -3,10 +3,10 @@ import * as auth from "./client.js?v=4";
 const $ = id => document.getElementById(id);
 const t = (pt,en) => document.documentElement.lang === "en" ? en : pt;
 const params = new URLSearchParams(location.search);
-let next = "/";
+let next = "/painel/";
 try {
-  const target = new URL(params.get("next") || "/", location.origin);
-  if (target.origin === location.origin && /^\/(?:index\.html)?$|^\/(?:oficina|conferir|assinar|noticias|investigar|evidencias|guia|administrador)(?:\/(?:index\.html)?)?$/.test(target.pathname)) next = target.pathname + target.search;
+  const target = new URL(params.get("next") || "/painel/", location.origin);
+  if (target.origin === location.origin && /^\/(?:index\.html)?$|^\/(?:painel|oficina|conferir|assinar|noticias|investigar|evidencias|guia|administrador)(?:\/(?:index\.html)?)?$/.test(target.pathname)) next = target.pathname + target.search;
 } catch {}
 const requestedAccountTab=["#perfil","#arquivos","#cupons","#seguranca","#administrador"].includes(location.hash) && !params.has("next");
 const stayInAccount=!params.has("next");

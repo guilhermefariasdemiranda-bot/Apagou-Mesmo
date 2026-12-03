@@ -1,3 +1,4 @@
 node_modules/
 *.zip
 .wrangler/
+!dist/vendor/py/python_stdlib.zip
