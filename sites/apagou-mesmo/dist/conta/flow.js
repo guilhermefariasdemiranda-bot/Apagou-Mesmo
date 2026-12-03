@@ -7,7 +7,9 @@
   const tau = Math.PI * 2;
   let width, height, scale, yaw, frame, last = 0, time = 0, visible = false;
   let targetX=0, targetY=0, viewX=0, viewY=0, pitchSin=.51, pitchCos=.86;
+  let touchRelease;
   function aim(event) {
+    clearTimeout(touchRelease);
     if (motion.matches) return;
     const bounds=canvas.getBoundingClientRect();
     targetX=Math.max(-1,Math.min(1,2*(event.clientX-bounds.left)/bounds.width-1));
@@ -16,9 +18,9 @@
   function center(){targetX=0;targetY=0;}
   canvas.addEventListener("pointermove",aim);
   canvas.addEventListener("pointerdown",aim);
-  canvas.addEventListener("pointerleave",center);
+  canvas.addEventListener("pointerleave",event=>{if(event.pointerType==="mouse")center();});
   canvas.addEventListener("pointercancel",center);
-  canvas.addEventListener("pointerup",event=>{if(event.pointerType!=="mouse")center();});
+  canvas.addEventListener("pointerup",event=>{if(event.pointerType!=="mouse")touchRelease=setTimeout(center,420);});
   function project([x,y,z]) {
     const along = x*Math.sin(yaw)+z*Math.cos(yaw);
     const depth = along*pitchCos+y*pitchSin;

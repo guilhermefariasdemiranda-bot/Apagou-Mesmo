@@ -134,3 +134,22 @@ main .guide-layout {display:block;max-width:52rem;margin:clamp(1rem,3vw,2.5rem) 
  .access-stage .flow-copy {max-width:100%;}
  .access-stage .flow-panel #flow {height:145px;}
 }
+
+/* Keep the surface and its text together when a pointer highlights a card. */
+@media (hover:hover) {
+  .work-home .work-tool:hover,
+  .newsroom #stories article:hover,
+  .settings-panel:has(a:hover),
+  .tool-help:has(>summary:hover),
+  .guide-topic:has(>summary:hover),
+  .file-options:has(>summary:hover) {
+    border-color:#308879;
+    box-shadow:inset 3px 0 #308879;
+  }
+  .work-home .work-tool:hover {background:var(--glass-pane);color:var(--glass-ink);}
+  .outcome:hover,.guide-topic>summary:hover,.settings-nav a:hover {
+    text-decoration:underline;
+    text-decoration-color:#308879;
+    text-underline-offset:.22em;
+  }
+}
