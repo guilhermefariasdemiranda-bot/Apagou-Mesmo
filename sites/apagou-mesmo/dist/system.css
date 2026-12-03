@@ -1,3 +1,18 @@
+/* Prevent the legacy navigation from flashing before the deferred workspace shell mounts.
+   The browser keeps the original header out of paint until system.js has replaced it.
+   Public landing, pricing and tour pages remain unaffected. */
+html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > header .bar > :is(nav, details.tool-menu, .nav-toggle, a:not(.brand)) {
+  visibility:hidden;
+}
+@media (min-width:961px) {
+  html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > main.wrap,
+  html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > footer.wrap {
+    width:auto;
+    max-width:1480px;
+    margin-left:calc(216px + clamp(1rem,3vw,4rem));
+    margin-right:clamp(1rem,3vw,4rem);
+  }
+}
 ﻿:root{--sa-bg:#f1f5f7;--sa-panel:#fff;--sa-ink:#142633;--sa-text:#425a69;--sa-line:#cedbe0;--sa-accent:#12674f;--sa-night:#101b2a;--sa-mint:#69f3ac;--sa-round:14px}
 :root[data-theme=dark]{--sa-bg:#111f2b;--sa-panel:#192e3d;--sa-ink:#edf7f6;--sa-text:#b9cdd3;--sa-line:#3c5361;--sa-accent:#81e9b6}
 body.app-view{background:var(--sa-bg);color:var(--sa-ink);min-height:100vh}
