@@ -98,6 +98,7 @@ async function showLogin(){
   } catch { /* Email sign-in remains available. */ }
 }
 async function enterAccount(user,destination,forward,access){
+  if(!document.body.dataset.accountSession){location.replace(forward?destination:"/conta/"+location.hash);return;}
   show("member");
   $("continue").hidden=true;
   $("account-status").textContent=user.email;

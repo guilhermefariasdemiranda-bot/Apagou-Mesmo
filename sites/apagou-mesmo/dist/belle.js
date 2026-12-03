@@ -27,7 +27,7 @@
   const $ = selector => panel.querySelector(selector);
   const input = $("textarea");
   const status = $(".belle-state");
-  const page = document.querySelector('header [aria-current="page"]')?.textContent || "Início";
+  const page = document.querySelector('#workspace-navigation [aria-current="page"]')?.textContent || "Início";
   const key = "belle.conversa.v2";
   let history = [];
   let busy = false;

@@ -1,3 +1,4 @@
+import {workspaceShell} from "../workspace-shell.mjs";
 import {billing} from "./billing.mjs";
 import {metering} from "./metering.mjs";
 import {chat} from "./belle.mjs";
@@ -128,12 +129,20 @@ export default {
       const response=new Response(asset.body,{status:asset.status,headers:asset.headers});
       for(const [key,value] of Object.entries(privateHeaders))response.headers.set(key,value);
       response.headers.delete("etag");
-      if(!user || !response.ok)return response;
+      if(!response.ok)return response;
+      if(!user){
+        const guest=new HTMLRewriter()
+        .on("#form-title",{element(el){el.setInnerContent("Entrar na plataforma");}})
+        .on("#account-status",{element(el){el.setInnerContent("");}});
+        for(const selector of ["#credentials","#modes","#google-signin","#recover"])guest.on(selector,{element(el){el.removeAttribute("hidden");}});
+        return guest.transform(response);
+      }
       const accessResponse=await workspace(new Request(new URL("/api/workspace?action=access",url),{headers:request.headers}),user,store,services);
       const access=accessResponse.ok ? await accessResponse.json() : null;
       const snapshot={user:{email:user.email,id:user.id},access};
       return new HTMLRewriter()
-        .on("body",{element(el){el.setAttribute("class","access member-account");el.setAttribute("data-account-session",JSON.stringify(snapshot));}})
+        .on("body",{element(el){el.setAttribute("class","access member-account app-view workspace-shell");el.setAttribute("data-account-session",JSON.stringify(snapshot));}})
+        .on("body > header",{element(el){el.replace(workspaceShell("conta"),{html:true});}})
         .on("head",{element(el){el.append('<script defer src="/belle.js"></script>',{html:true});}})
         .on("#form-title",{element(el){el.setInnerContent("Sua conta");}})
         .on("#account-status",{element(el){el.setInnerContent(user.email);}})

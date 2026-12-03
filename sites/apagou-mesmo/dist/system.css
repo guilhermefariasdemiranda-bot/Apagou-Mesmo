@@ -1,19 +1,4 @@
-/* Prevent the legacy navigation from flashing before the deferred workspace shell mounts.
-   The browser keeps the original header out of paint until system.js has replaced it.
-   Public landing, pricing and tour pages remain unaffected. */
-html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > header .bar > :is(nav, details.tool-menu, .nav-toggle, a:not(.brand)) {
-  visibility:hidden;
-}
-@media (min-width:961px) {
-  html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > main.wrap,
-  html:has(script[src="/system.js"]) body:not(.app-view):not([data-screen="precos"]):not([data-screen="conhecer"]):not([data-screen="conta"]) > footer.wrap {
-    width:auto;
-    max-width:1480px;
-    margin-left:calc(216px + clamp(1rem,3vw,4rem));
-    margin-right:clamp(1rem,3vw,4rem);
-  }
-}
-﻿:root{--sa-bg:#f1f5f7;--sa-panel:#fff;--sa-ink:#142633;--sa-text:#425a69;--sa-line:#cedbe0;--sa-accent:#12674f;--sa-night:#101b2a;--sa-mint:#69f3ac;--sa-round:14px}
+:root{--sa-bg:#f1f5f7;--sa-panel:#fff;--sa-ink:#142633;--sa-text:#425a69;--sa-line:#cedbe0;--sa-accent:#12674f;--sa-night:#101b2a;--sa-mint:#69f3ac;--sa-round:14px}
 :root[data-theme=dark]{--sa-bg:#111f2b;--sa-panel:#192e3d;--sa-ink:#edf7f6;--sa-text:#b9cdd3;--sa-line:#3c5361;--sa-accent:#81e9b6}
 body.app-view{background:var(--sa-bg);color:var(--sa-ink);min-height:100vh}
 .app-view>header{background:var(--sa-night);border:0;box-shadow:none;z-index:14}
@@ -38,7 +23,7 @@ body.app-view{background:var(--sa-bg);color:var(--sa-ink);min-height:100vh}
 .app-view .usage-panel progress{display:block;height:.65rem;width:100%;accent-color:#19815d}.app-view .history-scroll{overflow:auto}.app-view .history-scroll table{min-width:280px}.app-view .bill-line{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
 .app-view .bill-hero p{color:#c3d6da}.app-view .price-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}.app-view .price-grid article{margin:0}.app-view .price-grid strong{font-size:1.8rem;letter-spacing:-.055em}.app-view .price-grid li{margin:.5rem 0}.app-view .price-grid .premium{border-top:4px solid #28ad79}
 .app-view [aria-busy=true]{cursor:progress}.app-view .system-status:not(:empty){padding:.6rem;border-inline-start:3px solid var(--sa-accent)}
-@media(prefers-reduced-motion:no-preference){.app-view main{animation:sa-enter .24s ease-out}.app-view :is(button,.sidenav a,.drop-zone){transition:border-color .15s,box-shadow .15s,transform .15s}.app-view [aria-busy=true]{background-image:linear-gradient(110deg,transparent 25%,#68bba525 48%,transparent 70%);background-size:220% 100%;animation:sa-loading 1.5s infinite}.app-view #result:not([hidden]){animation:sa-enter .28s ease-out}@keyframes sa-enter{from{transform:translateY(5px);opacity:.78}to{transform:none;opacity:1}}@keyframes sa-loading{to{background-position:-220% 0}}}
+@media(prefers-reduced-motion:no-preference){.app-view main{animation:sa-content-enter .14s ease-out}.app-view :is(button,.sidenav a,.drop-zone){transition:border-color .15s,box-shadow .15s,transform .15s}.app-view [aria-busy=true]{background-image:linear-gradient(110deg,transparent 25%,#68bba525 48%,transparent 70%);background-size:220% 100%;animation:sa-loading 1.5s infinite}.app-view #result:not([hidden]){animation:sa-enter .28s ease-out}@keyframes sa-enter{from{transform:translateY(5px);opacity:.78}to{transform:none;opacity:1}}@keyframes sa-loading{to{background-position:-220% 0}}}
 #shell-menu{display:none}
 @media(max-width:960px){.workspace-shell>main.wrap,.workspace-shell>footer.wrap,.workspace-shell>.brand-spot{margin-inline:4vw}.sidenav{display:none}.sidenav.open{display:flex;top:58px;bottom:0;max-width:85vw;box-shadow:20px 0 45px #00152240}#shell-menu{display:block;background:transparent;color:#e5f7f0;border:1px solid #648879;border-radius:7px;padding:.4rem .75rem}.workspace-shell .bar .brand{margin-right:auto}}
 @media(max-width:650px){.app-view .price-grid{grid-template-columns:1fr}.app-view main>.intro,.app-view .work-home .work-hero,.app-view .section-banner,.app-view .bill-hero{padding:1.45rem 1.2rem}.workspace-shell>main.wrap{width:92%;}.app-view .bill-line{align-items:start}}
@@ -76,3 +61,8 @@ body.app-view{background:var(--sa-bg);color:var(--sa-ink);min-height:100vh}
 @media(max-width:550px){.workspace-shell .shell-link{display:none}.app-view.workspace-shell>header .bar{height:58px}.app-view.workspace-shell>header .brand{min-width:0;white-space:nowrap}}
 .app-view .drop-zone:has(input[hidden]){display:none}
 .app-view:not(.workspace-shell)>header .tour-entry{color:#a6f3cf}
+
+:root{background:var(--sa-bg);scrollbar-gutter:stable}
+.workspace-shell>header .bar{min-height:58px;height:58px}.workspace-shell>.sidenav a{min-height:37px}
+@keyframes sa-content-enter{from{opacity:.96}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.app-view main{animation:none}}
