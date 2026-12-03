@@ -150,3 +150,15 @@ async function refresh(){
 }
 $("refresh").onclick=refresh;
 document.addEventListener("admin-open",refresh);refresh();setInterval(refresh,60000);
+async function mountLimits(){
+ const form=document.getElementById("limit-settings");if(!form)return;
+ const url="/api/workspace?action=plan-limits",status=form.querySelector("[role=status]");
+ try{const r=await fetch(url);if(!r.ok)throw Error();const v=await r.json();for(const key of Object.keys(v))if(form.elements[key])form.elements[key].value=v[key];}
+ catch{status.textContent="Não foi possível carregar os limites.";}
+ form.onsubmit=async e=>{
+  e.preventDefault();const values=Object.fromEntries([...new FormData(form)].map(([k,v])=>[k,Number(v)]));
+  try{const r=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(values)});if(!r.ok)throw Error();status.textContent="Limites salvos.";}
+  catch{status.textContent="Falha ao salvar os limites.";}
+ };
+}
+mountLimits();

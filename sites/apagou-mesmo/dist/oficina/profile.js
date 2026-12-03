@@ -1,5 +1,5 @@
-export function profile(input, format) {
-  if (new TextEncoder().encode(input).length > 1048576) throw Error("limit");
+export function profile(input, format, byteLimit=1048576) {
+  if (new TextEncoder().encode(input).length > byteLimit) throw Error("limit");
   const rows = [];
   if (format === "jsonl") {
     for (const [index, line] of input.split(/\r?\n/).entries()) {

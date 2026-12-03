@@ -1,4 +1,4 @@
-export async function updateProject(store,id,data){
+export async function updateProject(store,id,data,normalized=false){
   const name=typeof data?.name==="string"?data.name.trim():"";
   if(!name || name.length>80 || !["rules","snapshot"].includes(data.type))return {error:"invalid"};
   let rules,summary;
@@ -27,7 +27,7 @@ export async function updateProject(store,id,data){
       project={name,history:[]};projects.push(project);
     }
     if(rules)project.rules=rules;
-    if(summary && !project.history.some(x=>x.run===data.run)){
+    if(summary && !normalized && !project.history.some(x=>x.run===data.run)){
       project.history.unshift({...summary,at:Date.now(),run:data.run});
       project.history=project.history.slice(0,12);
     }

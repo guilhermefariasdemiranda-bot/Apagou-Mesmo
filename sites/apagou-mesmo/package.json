@@ -1,6 +1,7 @@
 {
   "dependencies": {
     "@netlify/blobs": "^11.1.12",
+    "csv-parse": "^5.6.0",
     "otpauth": "^9.4.1",
     "pyodide": "0.27.7",
     "qrcode-generator": "^2.0.4",

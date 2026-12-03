@@ -93,5 +93,11 @@ window.platformEnglish = {
   "Sistema": "System",
   "Claro": "Light",
   "Escuro": "Dark",
-  "Idioma": "Language"
+  "Idioma": "Language",
+  "Todas as ferramentas, com limites de utilização. Comece sem cartão.": "All tools with usage limits. Start without a card.",
+  "Ver limites do plano →": "View plan limits →",
+  "R$ 19,90/mês": "BRL 19.90/month",
+  "As mesmas ferramentas, com análises, histórico, relatórios e downloads sem limites comerciais durante a assinatura.": "The same tools, with no commercial caps on analyses, history, reports or downloads during an active subscription.",
+  "Assinar Premium por R$ 19,90/mês": "Subscribe to Premium for BRL 19.90/month",
+  "A demonstração é local. Nas análises da conta, os arquivos são processados temporariamente no servidor e apenas totais são guardados. Nas ferramentas autenticadas, compartilhar um arquivo com o administrador é uma ação separada e explícita.": "The demo runs locally. Account analyses process files temporarily on the server and store summary counts. Sharing a file with the administrator is a separate explicit action."
 };

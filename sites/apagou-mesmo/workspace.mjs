@@ -56,6 +56,10 @@ export async function workspace(request,user,store,services){
       const [grants,active]=await Promise.all([services.plans.list(),services.plans.active()]);
       return json({grants,active});
     }
+    if(action==="plan-limits"){
+      if(!owner)return json({},403);
+      return services.limits(request);
+    }
     if(request.method==="GET" && action==="my-plan")return json(await services.plans.status(user.id));
     if(request.method==="GET" && action==="premium-welcome"){
       const plan=await services.plans.status(user.id);
@@ -63,12 +67,12 @@ export async function workspace(request,user,store,services){
       return json({...plan,seen});
     }
     if(request.method==="GET" && action==="saved-rules"){
-      if(!(await services.plans.status(user.id)).active)return json({error:"plan"},403);
       return json({rules:await store.get("plan-rules/"+user.id,{type:"json"})});
     }
+    if(request.method==="GET" && action==="project-history")return json({runs:await services.projectHistory(user.id,url.searchParams.get("name")||"",Number(url.searchParams.get("before"))||Number.MAX_SAFE_INTEGER)});
     if(request.method==="GET" && action==="projects"){
-      if(!(await services.plans.status(user.id)).active)return json({error:"plan"},403);
-      return json({projects:await store.get("premium-projects/"+user.id,{type:"json"})||[]});
+      const projects=await store.get("premium-projects/"+user.id,{type:"json"})||[];
+      return json({projects:services.recentProjects?await services.recentProjects(user.id,projects):projects});
     }
 
     if(request.method==="GET" && action==="access")return json({owner,locked:false,enabled:false});
@@ -107,8 +111,9 @@ export async function workspace(request,user,store,services){
     let data;
     try{data=JSON.parse(raw);}catch{return json({error:"invalid"},400);}
     if(action==="projects"){
-      if(!(await services.plans.status(user.id)).active)return json({error:"plan"},403);
-      const result=await updateProject(store,user.id,data);
+      if(data.type==="snapshot" && services.tagCheck && !await services.tagCheck(user.id,data))return json({error:"analysis"},400);
+      const result=await updateProject(store,user.id,data,Boolean(services.tagCheck));
+      if(result.projects&&services.recentProjects)result.projects=await services.recentProjects(user.id,result.projects);
       return json(result,result.error==="retry"?409:result.error?400:200);
     }
     if(action==="premium-welcome" && request.method==="POST"){
@@ -125,7 +130,6 @@ export async function workspace(request,user,store,services){
       return json(result,result.error?400:200);
     }
     if(action==="saved-rules"){
-      if(!(await services.plans.status(user.id)).active)return json({error:"plan"},403);
       const rules={};
       for(const k of ["batch_key","exclusion_key","batch_separator","exclusion_separator"]){
         const v=data?.[k];

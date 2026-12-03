@@ -6,10 +6,9 @@ function present(until){
   const dialog=document.createElement("dialog");
   dialog.className="premium-tour";dialog.setAttribute("aria-labelledby","premium-heading");
   const slides=[
-    {title:t("Salve sua configuração","Save your settings"),copy:t("No Conferir CSV, escolha a coluna de ID e o separador de cada arquivo. Use Salvar configuração para guardá-los na sua conta.","In Check CSV, choose the ID column and delimiter for each file. Select Save settings to keep them in your account."),top:t("Lote de entrada","Incoming batch"),bottom:t("Lista de exclusão","Exclusion list"),a:"codigo  ·  ;",b:"id  ·  ,"},
-    {title:t("Reutilize no próximo lote","Reuse it on the next batch"),copy:t("Abra os novos CSVs e escolha Aplicar configuração salva. Confira as colunas e os separadores antes de rodar a comparação.","Open your next CSV files and select Apply saved settings. Review the columns and delimiters before running the comparison."),top:"lote_02.csv",bottom:"exclusoes.csv",a:"codigo  ·  ;",b:"id  ·  ,"},
-    {title:t("Organize por cliente","Organize by client"),copy:t("Na Carteira de clientes, dê um nome ao projeto e guarde as regras de importação dele.","Name a project in the client portfolio and save its import settings."),top:"Cliente A",bottom:"Cliente B",a:"codigo · ;",b:"id · ,"},
-    {title:t("Compare conferências","Compare batch checks"),copy:t("Registre os totais de um lote para comparar com o anterior. Cada projeto conserva as 12 últimas conferências.","Save batch totals to compare with the previous run. Each project keeps the last 12 checks."),top:t("Anterior","Previous"),bottom:t("Atual","Current"),a:"3 → 1",b:"−2"}
+    {title:t("Análises sem cota mensal","No monthly analysis quota"),copy:t("Use as mesmas ferramentas quantas vezes precisar durante o período pago.","Use the same tools as often as you need during your paid period."),top:"CSV",bottom:"JSON",a:"∞",b:"∞"},
+    {title:t("Histórico da assinatura","Subscription history"),copy:t("Consulte as análises anteriores no painel e navegue pelas páginas do histórico.","Browse your previous checks in the dashboard history."),top:t("Painel","Workspace"),bottom:t("Histórico","History"),a:"CSV",b:"JSON"},
+    {title:t("Relatórios e downloads","Reports and downloads"),copy:t("Exporte os resultados de suas análises. Os limites técnicos de segurança continuam disponíveis na página de preços.","Export analysis results. See pricing for the technical safety limits."),top:"CSV",bottom:"HTML",a:"↓",b:"↓"}
   ];
   dialog.innerHTML=`<div class="premium-top"><strong>Apagou Mesmo? · Premium</strong><button type="button" class="premium-close">×</button></div>
     <h2 id="premium-heading"></h2><p class="premium-until"></p>

@@ -83,6 +83,7 @@ export async function openSettings(user,next,forward,initialAccess){
 async function coupons(panel){
  const state=await api("my-plan");
  panel.innerHTML="<h3>"+t("Plano e cupons","Plan and coupons")+"</h3><p class='plan-state'></p>"+actionForm("coupon-form",field("code",t("Código do cupom","Coupon code"),"text",'maxlength="40" autocomplete="off"'),t("Resgatar cupom","Redeem coupon"));
+ const link=document.createElement("a");link.href="/assinar/";link.textContent=t("Minha assinatura →","My subscription →");panel.prepend(link);
  const display=result=>{
    panel.querySelector(".plan-state").textContent=result.active?t("Plano ativo até ","Plan active until ")+new Date(result.until).toLocaleString(document.documentElement.lang):t("Você está no plano gratuito.","You are on the free plan.");
  };

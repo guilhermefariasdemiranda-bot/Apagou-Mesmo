@@ -1,10 +1,11 @@
 const couponDeadline=Date.parse("2027-01-01T00:00:00-03:00");
 const currentGrants="FROM plan_grants g LEFT JOIN plan_revocations r ON r.member_id=g.member_id WHERE g.rowid>COALESCE(r.last_grant,0)";
-export function plans(db){
+export function plans(db,mode="disabled"){
   return {
     async status(id){
       const row=await db.prepare("SELECT MAX(g.expires_at) AS until "+currentGrants+" AND g.member_id=?").bind(id).first();
-      return {until:row.until,active:row.until>Date.now()};
+      const paid=await db.prepare("SELECT max(p.ends) AS until FROM billing_payments p JOIN subscriptions s ON s.ref=p.ref WHERE s.member=? AND s.mode=? AND p.state='approved' AND p.starts<=?").bind(id,mode,Date.now()).first();
+      const until=Math.max(row.until||0,paid?.until||0);return {until,active:until>Date.now()};
     },
     async list(){
       return (await db.prepare("SELECT m.email,g.kind,g.granted_at AS at,g.expires_at AS until FROM plan_grants g JOIN members m ON m.id=g.member_id ORDER BY g.granted_at DESC LIMIT 200").all()).results;
