@@ -6,6 +6,8 @@ window.platformEnglish = {
   "Ferramentas": "Tools",
   "Conta ↗": "Account ↗",
   "Integridade de dados": "Data integrity",
+  "Antes de importar,":"Before you import,",
+  "confira quem pode voltar.":"check who could return.",
   "Apagar é fácil.": "Deleting is easy.",
   "Garantir que não volte": "Keeping it deleted",
   "é outra história.": "is another story.",

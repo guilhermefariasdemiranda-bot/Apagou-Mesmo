@@ -70,3 +70,38 @@ test("checkout, notificação validada, repetição, cancelamento e estorno",asy
  assert.equal(new Date(endOfMonthPeriod(Date.parse("2024-01-31T12:00Z"))).toISOString(),"2024-02-29T12:00:00.000Z");
  }finally{globalThis.fetch=old;}
 });
+
+test("referência protegida: prévia, duplicatas, escopo, reuso, rotação e remoção",async()=>{
+ const env=setup();
+ env.REFERENCE_SECRET="a".repeat(48);
+ env.sqlite.exec("CREATE UNIQUE INDEX member_pk ON members(id); CREATE TABLE workspace(blob_key PRIMARY KEY,data_json,metadata_json,etag)");
+ env.sqlite.exec(readFileSync(new URL("./migration/project_references.sql",import.meta.url),"utf8"));
+ env.sqlite.exec(readFileSync(new URL("./migration/project_checks.sql",import.meta.url),"utf8"));
+ env.sqlite.prepare("INSERT INTO workspace VALUES(?,?,?,?)").run("premium-projects/qa",'[{"name":"CRM"}]',"{}","1");
+ const route="/api/analysis/reference?project=CRM";
+ const post=data=>metering(req(route,data),env);
+ const source={action:"preview",version:null,column:"id",separator:",",origin:"CRM",csv:"id\n001\nA\na\n001"};
+ const preview=await (await post(source)).json();
+ assert.equal(preview.amount,3);assert.equal(preview.duplicates,1);
+ assert.equal((await post({...source,action:"save",proof:"bad"})).status,409);
+ const saved=await (await post({...source,action:"save",proof:preview.proof})).json();
+ assert.ok(saved.version);
+ assert.equal((await post({...source,action:"save",proof:preview.proof})).status,409);
+ const check={batch:"id\n1\nA\n001\na\nB",batch_key:"id",batch_separator:",",reference:{project:"CRM",version:saved.version}};
+ const compareSaved=()=>metering(req("/api/analysis/csv",check),env);
+ const result=await (await compareSaved()).json();assert.equal(result.bloqueados,3);
+ assert.equal(result.csv,"id\r\n1\r\nB\r\n");
+ const receipt=()=>metering(req("/api/analysis/receipt?run="+result.run),env);
+ assert.equal((await (await receipt()).json()).version,saved.version);
+ assert.equal(env.sqlite.prepare("SELECT count(*) n FROM project_checks").get().n,1);
+ const data=await (await metering(req(route),env)).json();assert.equal(data.reference.fingerprints,undefined);
+ env.sqlite.exec("INSERT INTO members VALUES('other','other@example.invalid',1); UPDATE sessions SET member_id='other'");
+ assert.equal((await receipt()).status,404);assert.equal((await metering(req(route),env)).status,404);assert.equal((await compareSaved()).status,409);
+ env.sqlite.exec("UPDATE sessions SET member_id='qa'");env.REFERENCE_SECRET="b".repeat(48);
+ assert.equal((await compareSaved()).status,409);
+ assert.equal((await post({action:"disable",version:saved.version})).status,200);
+ const disabled=(await (await metering(req(route),env)).json()).reference;
+ assert.equal(disabled.active,0);
+ assert.equal((await post({action:"remove",version:disabled.version})).status,200);
+ assert.equal((await (await metering(req(route),env)).json()).reference,null);
+});

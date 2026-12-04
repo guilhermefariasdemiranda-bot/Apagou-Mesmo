@@ -9,6 +9,8 @@ const film = {
   batch: ["codigo;origem", ...Array.from({length:16},(_,i)=>"R-"+(101+i)+";backup"), "P-001;backup"].join("\r\n"),
   exclusions: "id,pedido\r\nP-001,EX-001\r\nP-002,EX-002\r\nP-003,EX-003"
 };
+const useReference=document.querySelector("#use-reference");
+let selectedReference=null;
 const fromFilm = new URLSearchParams(location.search).get("caso")==="linha18";
 let sample=fromFilm ? film : ana;
 let evidence=null;
@@ -26,6 +28,8 @@ function switchInput(useExample) {
   clearResult();
   form.reset();
   example = useExample;
+  useReference.checked=false;form.elements.exclusions.disabled=false;
+  document.getElementById("project-picker").value=selectedReference?.project||"";
   for (const key of Object.keys(sample)) {
     const input = form.elements[key];
     input.required = !example;
@@ -62,7 +66,7 @@ function renderReport(data) {
   const findings = [...data.conflitos.map(row => ({...row, motivo:"ID na lista de exclusão"})), ...data.pendencias];
   findings.sort((a,b) => a.linha-b.linha);
   const fileName=(key)=>example ? (key==="batch"?(sample===film?"clientes_restaurados.csv":"lote_ana.csv"):"exclusoes.csv") : form.elements[key].files[0].name;
-  evidence={run:data.run||crypto.randomUUID(),data,findings,batch:fileName("batch"),ref:fileName("exclusions"),batchKey:form.elements.batch_key.value,refKey:form.elements.exclusion_key.value,date:new Date()};
+  evidence={run:data.run||crypto.randomUUID(),data,findings,batch:fileName("batch"),ref:data.reference?.origin||fileName("exclusions"),batchKey:form.elements.batch_key.value,refKey:form.elements.exclusion_key.value,date:new Date(data.at||Date.now())};
   document.querySelector("#case-proof").hidden=!(example && sample===film && data.conflitos.some(r=>r.linha===18 && r.id==="P-001"));
   for (const row of findings.slice(0,100)) {
     const item = document.createElement("li");
@@ -71,6 +75,12 @@ function renderReport(data) {
     list.append(item);
   }
   document.querySelector("#limit").textContent = findings.length > 100 ? "Mostrando os primeiros 100 apontamentos." : "";
+  const explain=document.getElementById("explain-totals");
+  explain.dataset.belleQuestion="Explique esta conferência de CSV e a próxima ação. Registros: "+data.total+", bloqueados: "+data.bloqueados+", para revisão: "+data.revisar+", liberados: "+data.sem_conflito+". Considere somente o lote analisado.";
+  explain.dataset.questionEn="Explain this CSV check and the next step. Rows: "+data.total+", blocked: "+data.bloqueados+", pending review: "+data.revisar+", cleared: "+data.sem_conflito+". Consider only this batch.";
+  const receipt=document.getElementById("receipt");
+  receipt.hidden=!data.reference;
+  if(data.reference)receipt.href="/api/analysis/receipt?"+new URLSearchParams({run:data.run});else receipt.removeAttribute("href");
   filtered = data.csv;
   document.querySelector("#download").hidden = filtered === null;
   result.hidden = false;
@@ -82,10 +92,15 @@ form.onsubmit = async event => {
   event.preventDefault();
   clearResult();
   const data = Object.fromEntries(new FormData(form));
+  delete data["project-picker"];
   document.querySelector("#controls").disabled = true;form.setAttribute("aria-busy","true");
   message.textContent = "Conferindo os registros…";
   try {
-    [data.batch, data.exclusions] = await Promise.all([readFile("batch"), readFile("exclusions")]);
+    data.batch=await readFile("batch");
+    if(useReference.checked && !example && selectedReference?.active){
+      data.reference={project:selectedReference.project,version:selectedReference.version};
+      delete data.exclusions;
+    }else data.exclusions=await readFile("exclusions");
     const response = await fetch("/api/analysis/csv", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(data)});
     const report = await response.json();
     if (!response.ok) throw Error(typeof report.detail === "string" ? report.detail : "Confira os arquivos e os nomes das colunas.");
@@ -101,7 +116,9 @@ function exportReport(printable){
   const aliases=new Map();
   const lines=[
     tr("Apagou Mesmo? | Conferência de migração","Apagou Mesmo? | Migration check"),
-    date.toISOString(),"",
+    date.toISOString(), "Conferência "+data.run+" · "+data.rulesVersion,
+    data.reference?"Projeto "+data.reference.project+" · Referência "+data.reference.version:"",
+    "O resultado cobre somente as fontes conferidas. Não certifica conformidade com a LGPD ou apagamento definitivo.","",
     tr("Lote","Batch")+": "+batch+" · "+batchKey,
     tr("Lista de exclusão","Exclusion list")+": "+ref+" · "+refKey,"",
     tr("Registros verificados","Records checked")+": "+data.total,
@@ -166,17 +183,25 @@ function currentClient(){return clients.find(p=>p.name.toLowerCase()===clientNam
 function drawClient(){
   const project=currentClient(),history=document.querySelector("#client-history");
   history.replaceChildren();document.querySelector("#client-apply").disabled=!project?.rules;
-  document.querySelector("#client-names").replaceChildren(...clients.map(p=>{const o=document.createElement("option");o.value=p.name;return o;}));
+  document.querySelector("#client-names").replaceChildren(...clients.map(p=>{const o=document.createElement("option");o.value=p.name;o.label=(p.title||p.name)+(p.archived?" (arquivado)":"");return o;}));
+  const picker=document.getElementById("project-picker");
+  picker.replaceChildren(new Option("Conferência avulsa",""),...clients.filter(p=>!p.archived).map(p=>new Option(p.title||p.name,p.name)));
+  picker.value=project?.name||"";
+  document.getElementById("project-picker-label").hidden=!clients.length;
+  for(const action of ["rename","archive","delete"])document.getElementById("project-"+action).hidden=!project;
+  document.getElementById("project-archive").textContent=project?.archived?"Restaurar projeto":"Arquivar";
   const runs=project?.history||[];
   if(!runs.length)return;
-  if(runs.length>1){
-    const change=runs[0].bloqueados-runs[1].bloqueados;
-    const line=document.createElement("strong");line.textContent=tr("Variação de bloqueados desde o lote anterior: ","Change in blocked count since the previous batch: ")+(change>0?"+":"")+change;
-    history.append(line);
+  function addReceipt(item,row){
+    if(!row.referenceVersion)return;
+    const link=document.createElement("a");
+    link.href="/api/analysis/receipt?"+new URLSearchParams({run:row.run});
+    link.textContent=tr("Baixar evidência JSON","Download JSON receipt");
+    item.append(" · ",link);
   }
   const list=document.createElement("ol");
   for(const run of runs){
-    const li=document.createElement("li");li.textContent=new Date(run.at).toLocaleString(document.documentElement.lang)+" · "+run.total+tr(" registros · "," records · ")+run.bloqueados+tr(" bloqueados · "," blocked · ")+run.revisar+tr(" para revisão"," for review");list.append(li);
+    const li=document.createElement("li");li.textContent=new Date(run.at).toLocaleString(document.documentElement.lang)+" · "+run.total+tr(" registros · "," records · ")+run.bloqueados+tr(" bloqueados · "," blocked · ")+run.revisar+tr(" para revisão"," for review");addReceipt(li,run);list.append(li);
   }
   history.append(list);
   const more=document.createElement("button");more.type="button";more.textContent=tr("Abrir histórico de análises salvas","Open saved analysis history");history.append(more);
@@ -188,16 +213,39 @@ function drawClient(){
       const response=await fetch("/api/workspace?"+query,{cache:"no-store"});if(!response.ok)throw Error();
       const {runs:page}=await response.json();
       if(!before&&page.length)list.replaceChildren();
-      for(const row of page){const li=document.createElement("li");li.textContent=new Date(row.at).toLocaleString()+" · "+row.total+tr(" registros · "," records · ")+row.bloqueados+tr(" bloqueados"," blocked");list.append(li);}
+      for(const row of page){const li=document.createElement("li");li.textContent=new Date(row.at).toLocaleString()+" · "+row.total+tr(" registros · "," records · ")+row.bloqueados+tr(" bloqueados"," blocked");addReceipt(li,row);list.append(li);}
       before=page.at(-1)?.seq||0;more.hidden=page.length<50;more.textContent=tr("Carregar mais","Load more");
     }catch{clientStatus.textContent=tr("Não foi possível abrir o histórico.","Could not load history.");}finally{more.disabled=false;}
   };
 }
 async function loadClients(){
   const r=await fetch(projectApi,{cache:"no-store"});if(!r.ok)return;
-  clients=(await r.json()).projects;clientsBox.hidden=false;drawClient();
+  clients=(await r.json()).projects;clientsBox.hidden=false;drawClient();await refreshReference();
 }
+clientName.addEventListener("input",()=>refreshReference());
+document.getElementById("project-picker").onchange=async event=>{
+  clientName.value=event.target.value;drawClient();
+  const rules=currentClient()?.rules;
+  if(rules)for(const key of ruleKeys)form.elements[key].value=rules[key];
+  clearResult();
+  await refreshReference();
+  if(!example && selectedReference?.active){useReference.checked=true;toggleReference();}
+};
 clientName.oninput=()=>{clientStatus.textContent="";drawClient();};
+for(const action of ["rename","archive","delete"])document.getElementById("project-"+action).onclick=async()=>{
+  const p=currentClient();if(!p)return;
+  const type=action==="archive" && p.archived?"restore":action;
+  const data={name:p.name,type};
+  if(type==="rename"){data.title=prompt("Novo nome do projeto",p.title||p.name)?.trim();if(!data.title)return;}
+  if(type==="delete"&&!confirm("Excluir o projeto, a referência e seus relatórios salvos?"))return;
+  if(type==="archive"&&!confirm("Arquivar o projeto e suspender o uso da referência?"))return;
+  try{
+    const response=await fetch(projectApi,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    if(!response.ok)throw Error();
+    if(type==="delete")clientName.value="";
+    await loadClients();clientStatus.textContent="Projeto atualizado.";
+  }catch{clientStatus.textContent="Falha ao atualizar o projeto. Recarregue e tente novamente.";}
+};
 async function saveClient(type){
   const name=clientName.value.trim();
   if(!name){clientStatus.textContent=tr("Informe o nome do cliente.","Enter a client name.");clientName.focus();return;}
@@ -210,7 +258,7 @@ async function saveClient(type){
   try{
     const r=await fetch(projectApi,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
     if(!r.ok)throw Error();
-    clients=(await r.json()).projects;drawClient();clientStatus.textContent=tr("Salvo na sua conta.","Saved to your account.");
+    clients=(await r.json()).projects;drawClient();if(type==="rules")await refreshReference();clientStatus.textContent=tr("Salvo na sua conta.","Saved to your account.");
   }catch{clientStatus.textContent=tr("Não foi possível salvar. Confira a conexão e o limite operacional de 30 projetos.","Could not save. Check your connection and the operational cap of 30 projects.");}
 }
 document.querySelector("#client-save").onclick=()=>saveClient("rules");
@@ -259,3 +307,56 @@ document.querySelector("#download").onclick = () => {
   link.click();
   setTimeout(() => URL.revokeObjectURL(url),1000);
 };
+
+// Loaded after the checker. All selections are scoped to the signed-in project.
+const referenceUi=id=>document.getElementById(id);
+const referenceStatus=referenceUi("reference-status");
+const referenceUrl=name=>"/api/analysis/reference?"+new URLSearchParams({project:name});
+let referencePreview=null;
+function toggleReference(){
+  const enabled=useReference.checked && selectedReference?.active && !example;
+  form.elements.exclusions.required=!example && !enabled;
+  form.elements.exclusions.disabled=!!enabled;
+  clearResult();
+}
+useReference.addEventListener("change",toggleReference);
+async function refreshReference(){
+  const project=currentClient()?.name;
+  referencePreview=null;selectedReference=null;useReference.checked=false;form.elements.exclusions.disabled=false;form.elements.exclusions.required=!example;
+  for(const id of ["reference-choice","reference-tools","reference-save","reference-disable","reference-remove"])referenceUi(id).hidden=true;
+  if(!project)return;
+  try{
+    const response=await fetch(referenceUrl(project),{cache:"no-store"});
+    if(!response.ok||currentClient()?.name!==project)return;
+    const {reference}=await response.json();
+    if(currentClient()?.name!==project)return;
+    selectedReference=reference?{...reference,project}:null;
+    referenceUi("reference-tools").hidden=false;
+    referenceUi("reference-choice").hidden=!reference?.active;
+    referenceUi("reference-project").textContent=project;
+    referenceUi("reference-disable").hidden=!reference?.active;
+    referenceUi("reference-remove").hidden=!reference;
+    referenceStatus.textContent=reference?reference.amount+" IDs · "+reference.origin+" · "+new Date(reference.updated).toLocaleDateString()+" · "+(reference.active?"Ativa":"Desativada"):"Nenhuma referência salva.";
+  }catch{referenceStatus.textContent="Não foi possível consultar a referência.";}
+}
+async function changeReference(action){
+  const project=currentClient()?.name;
+  if(!project)return;
+  if(["remove","disable"].includes(action)&&!confirm((action==="remove"?"Excluir":"Desativar")+" a referência de "+project+"?"))return;
+  try{
+    const data={action,version:selectedReference?.version||null};
+    if(action==="preview"||action==="save"){
+      if(example)throw Error("Selecione seu arquivo CSV para salvar uma referência.");
+      Object.assign(data,{origin:referenceUi("reference-origin").value.trim(),column:form.elements.exclusion_key.value,separator:form.elements.exclusion_separator.value,csv:await readFile("exclusions"),proof:referencePreview});
+    }
+    const response=await fetch(referenceUrl(project),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+    const answer=await response.json();
+    if(currentClient()?.name!==project)return;
+    if(!response.ok)throw Error(answer.detail||"Atualize o projeto e tente novamente.");
+    if(action==="preview"){
+      referencePreview=answer.proof;referenceUi("reference-save").hidden=false;
+      referenceStatus.textContent=answer.amount+" IDs distintos · "+answer.duplicates+" repetições. Confirme para armazenar.";
+    }else await refreshReference();
+  }catch(error){referencePreview=null;referenceUi("reference-save").hidden=true;referenceStatus.textContent=error.message;}
+}
+for(const action of ["preview","save","disable","remove"])referenceUi("reference-"+action).onclick=()=>changeReference(action);

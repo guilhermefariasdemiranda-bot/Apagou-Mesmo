@@ -1,6 +1,6 @@
 // Identity verifies the signed session before the CDN serves any application file.
 const publicFiles = new Set([
-  "/precos", "/precos/", "/precos/index.html", "/system.css","/system.js",
+  "/precos", "/precos/", "/precos/index.html", "/system.css","/system.js","/editorial.css","/404.html",
   "/", "/index.html", "/platform.css", "/platform.js", "/platform-en.js", "/public-check.js", "/fonts/inter.woff2", "/lab/preflight.py",
   "/vendor/py/pyodide.js", "/vendor/py/pyodide.asm.js", "/vendor/py/pyodide.asm.wasm", "/vendor/py/pyodide-lock.json", "/vendor/py/python_stdlib.zip",
   "/conhecer/backup-pt.mp4", "/conhecer/backup-en.mp4", "/conhecer/backup-pt.jpg", "/conhecer/backup-en.jpg",

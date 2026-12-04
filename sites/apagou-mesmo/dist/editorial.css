@@ -1,0 +1,61 @@
+/* Shared reading and interaction rhythm for public pages and the workspace. */
+:root {
+  --am-space:clamp(1rem,2.2vw,2rem);
+  --am-radius:1rem;
+  --am-rule:#aabdc3;
+  --am-action:#07654b;
+  --am-paper:#f6f9f8;
+  --am-ink:#112e39;
+}
+:root[data-theme="dark"] {
+  --am-paper:#11232c; --am-rule:#435b64; --am-action:#80e7bc; --am-ink:#eaf7f1;
+}
+body main {min-inline-size:0}
+body main h1,body main h2 {text-wrap:balance;letter-spacing:-.035em}
+body main h1 {line-height:1.05}
+body main h2 {line-height:1.16}
+body main p {text-wrap:pretty}
+body main :is(input,select,textarea) {max-width:100%;scroll-margin-block:5rem}
+body :focus-visible {outline:3px solid var(--am-action);outline-offset:3px}
+body .sidenav {border-inline-end:1px solid var(--sa-line)}
+body .sidenav a[aria-current="page"] {box-shadow:inset 3px 0 var(--am-action);font-weight:750}
+body .sidenav a {transition:background-color .16s,color .16s}
+body main :is(.input-card,.primer-copy,.pricing-card,.settings-card) {border-radius:var(--am-radius)}
+body .input-card > h2 {padding-block-end:.55em;border-bottom:1px solid var(--am-rule)}
+#reference-tools {padding:var(--am-space);border:1px solid var(--am-rule);border-radius:var(--am-radius);margin-block:1rem;background:var(--am-paper);color:var(--am-ink)}
+#reference-tools summary {cursor:pointer;font-weight:700}
+#reference-tools button {margin-block:.35rem}
+#reference-choice {padding:1rem;border-inline-start:3px solid var(--am-action)}
+#reference-choice input {width:auto}
+body main :is(.tool-primer,.guide-head,.page-intro) {border-block-start:2px solid var(--am-action)}
+@media(max-width:640px){
+  body main :is(form,fieldset,.input-card,.work-home,.settings-card){min-width:0}
+  body main :is(pre,table){max-inline-size:100%;overflow-x:auto}
+  body footer {row-gap:.85rem;flex-wrap:wrap}
+  body main button {overflow-wrap:anywhere}
+}
+@media(prefers-reduced-motion:reduce){body *,body *::after,body *::before{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+.error-page{max-width:40rem;margin:12vh auto;padding:var(--am-space);color:var(--sa-ink)}
+.error-page a{color:var(--am-action);font-weight:700}
+/* The ruled edge recalls the rows being checked. Keep the reading area quiet. */
+.app-view main>.intro,.app-view .work-home .work-hero,.app-view .bill-hero,.app-view .tour-heading,.app-view .section-banner {
+  background:linear-gradient(103deg,#0c232e 0%,#103845 68%,#15574b 100%);
+  border-radius:var(--am-radius);border-inline-start:4px solid #65e6a9;
+  padding:clamp(1.4rem,4vw,3.75rem);margin-block:clamp(.7rem,1.8vw,1.6rem);
+}
+.app-view main>.intro h1,.app-view .bill-hero h1,.app-view .section-banner h1,.app-view .tour-heading h1{
+  max-inline-size:21ch;font-size:clamp(1.95rem,4.4vw,4.6rem);font-weight:600;letter-spacing:-.055em
+}
+.app-view .bill-hero p,.app-view main>.intro p{max-width:60ch;line-height:1.55}
+.app-view :is(.bill-panel,.admin-panel,.settings-panel,.editor,.profile-output,.guide-topic){border-radius:var(--am-radius)}
+.app-view .price-grid .premium{border-top:.3rem solid var(--am-action)}
+.app-view .bill-panel dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-block:1.2rem}
+.app-view .bill-panel dl :is(dt,dd){padding:.65rem 0;border-bottom:1px solid var(--sa-line);margin:0}
+.app-view .bill-panel dd{font-variant-numeric:tabular-nums;font-weight:650;text-align:end}
+body #principal :is(.band,.section)>h2{max-width:25ch}
+body .guide-topic summary {line-height:1.45;padding-block:1rem}
+@media(prefers-reduced-motion:no-preference) and (hover:hover){
+  body main :is(.work-tool,.price-grid article){transition:transform .18s ease,border-color .18s ease}
+  body main :is(.work-tool,.price-grid article):hover{transform:translateY(-2px);border-color:var(--am-action)}
+}

@@ -112,7 +112,7 @@ export async function workspace(request,user,store,services){
     try{data=JSON.parse(raw);}catch{return json({error:"invalid"},400);}
     if(action==="projects"){
       if(data.type==="snapshot" && services.tagCheck && !await services.tagCheck(user.id,data))return json({error:"analysis"},400);
-      const result=await updateProject(store,user.id,data,Boolean(services.tagCheck));
+      const result=services.changeProject && ["rename","archive","restore","delete"].includes(data.type)?await services.changeProject(user.id,data):await updateProject(store,user.id,data,Boolean(services.tagCheck));
       if(result.projects&&services.recentProjects)result.projects=await services.recentProjects(user.id,result.projects);
       return json(result,result.error==="retry"?409:result.error?400:200);
     }

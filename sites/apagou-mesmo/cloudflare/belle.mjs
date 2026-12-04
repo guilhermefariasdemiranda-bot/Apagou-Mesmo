@@ -8,7 +8,7 @@ const pages = {
   "/evidencias/": "Evidências: comparar leituras antes e depois de uma operação",
   "/noticias/": "Notícias: edição diária, filtros, tradução de manchetes e aba Finanças",
   "/conta/": "Conta: perfil, arquivos, senha, plano, cupons e sair",
-  "/assinar/": "Plano mensal, pagamento manual por Pix",
+  "/assinar/": "Minha assinatura e renovação mensal por Mercado Pago quando habilitada, R$ 19,90; mesmas ferramentas do Gratuito com diferenças de cota",
   "/guia/": "Guia de campo"
 };
 export async function chat(request, env) {

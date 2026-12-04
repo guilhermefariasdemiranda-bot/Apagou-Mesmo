@@ -1,5 +1,6 @@
 import {workspaceShell} from "../workspace-shell.mjs";
 import {billing} from "./billing.mjs";
+import {changeProject} from "./project-settings.mjs";
 import {metering} from "./metering.mjs";
 import {chat} from "./belle.mjs";
 import {auth,member,changePassword,verifyPassword} from "./auth.mjs";
@@ -79,15 +80,16 @@ export default {
     if(request.method==="GET" && url.pathname==="/conferir/" && url.searchParams.get("plano")==="1")return Response.redirect(new URL("/assinar/",url),302);
     const db=env.ACCOUNTS, store=dataStore(db);
     const services={
+      changeProject:(id,data)=>changeProject(db,id,data),
       recentProjects:async(id,projects)=>{
         if(!projects.length)return projects;
         const plan=await plans(db,env.MP_MODE).status(id),cfg=await db.prepare("SELECT history FROM plan_limits WHERE id=1").first();
-        const rows=(await db.prepare("SELECT * FROM (SELECT p.project,r.request AS run,r.at,r.records AS total,r.conflicts AS bloqueados,p.review AS revisar,p.cleared AS sem_conflito,row_number() OVER(PARTITION BY p.project ORDER BY r.seq DESC) AS n FROM project_checks p JOIN analysis_runs r ON r.member=p.member AND r.request=p.run WHERE p.member=? AND (? OR r.seq IN (SELECT seq FROM analysis_runs WHERE member=? ORDER BY seq DESC LIMIT ?))) WHERE n<=12 ORDER BY at DESC").bind(id,plan.active?1:0,id,cfg.history).all()).results;
+        const rows=(await db.prepare("SELECT * FROM (SELECT p.project,r.request AS run,r.at,r.records AS total,r.conflicts AS bloqueados,p.review AS revisar,p.cleared AS sem_conflito,receipt.version AS referenceVersion,row_number() OVER(PARTITION BY p.project ORDER BY r.seq DESC) AS n FROM project_checks p JOIN analysis_runs r ON r.member=p.member AND r.request=p.run LEFT JOIN project_receipts receipt ON receipt.member=p.member AND receipt.run=p.run WHERE p.member=? AND (? OR r.seq IN (SELECT seq FROM analysis_runs WHERE member=? ORDER BY seq DESC LIMIT ?))) WHERE n<=12 ORDER BY at DESC").bind(id,plan.active?1:0,id,cfg.history).all()).results;
         return projects.map(project=>({...project,history:[...rows.filter(r=>r.project.toLowerCase()===project.name.toLowerCase()),...(project.history||[])].filter((r,i,all)=>i===all.findIndex(x=>x.run===r.run)).slice(0,plan.active?12:Math.min(12,cfg.history))}));
       },
       projectHistory:async(id,name,before)=>{
         const plan=await plans(db,env.MP_MODE).status(id);
-        const result=await db.prepare("SELECT r.seq,r.at,r.records AS total,r.conflicts AS bloqueados,p.review AS revisar,p.cleared AS sem_conflito FROM project_checks p JOIN analysis_runs r ON r.member=p.member AND r.request=p.run WHERE p.member=? AND p.project=? AND r.seq<? AND (? OR r.seq IN (SELECT seq FROM analysis_runs WHERE member=? ORDER BY seq DESC LIMIT (SELECT history FROM plan_limits WHERE id=1))) ORDER BY seq DESC LIMIT 50").bind(id,name,before,plan.active?1:0,id).all();
+        const result=await db.prepare("SELECT r.seq,r.request AS run,receipt.version AS referenceVersion,r.at,r.records AS total,r.conflicts AS bloqueados,p.review AS revisar,p.cleared AS sem_conflito FROM project_checks p JOIN analysis_runs r ON r.member=p.member AND r.request=p.run LEFT JOIN project_receipts receipt ON receipt.member=p.member AND receipt.run=p.run WHERE p.member=? AND p.project=? AND r.seq<? AND (? OR r.seq IN (SELECT seq FROM analysis_runs WHERE member=? ORDER BY seq DESC LIMIT (SELECT history FROM plan_limits WHERE id=1))) ORDER BY seq DESC LIMIT 50").bind(id,name,before,plan.active?1:0,id).all();
         return result.results;
       },
       tagCheck:async(id,data)=>{
@@ -154,12 +156,20 @@ export default {
         return Response.redirect(url.href, 302);
       }
       if(url.pathname.endsWith("/"))url.pathname+="index.html";
-      return env.ASSETS.fetch(new Request(url,request));
+      const response=await env.ASSETS.fetch(new Request(url,request));
+      if(response.status!==404||request.method!=="GET"||!request.headers.get("accept")?.includes("text/html"))return response;
+      const missingPage=await env.ASSETS.fetch(new Request(new URL("/404.html",url)));
+      return new Response(missingPage.body,{status:404,headers:{"Content-Type":"text/html;charset=utf-8","Cache-Control":"no-store"}});
+
     };
     const cookies = new Map((request.headers.get("cookie") || "").split(/;\s*/).map(part=>{
       const split=part.indexOf("=");
       return [part.slice(0,split),part.slice(split+1)];
     }));
+    if(request.method==="GET" && /^\/[a-z0-9-]+\/?$/i.test(url.pathname) && !page.test(url.pathname.replace(/\/$/,"")) && request.headers.get("accept")?.includes("text/html")){
+      const missingPage=await env.ASSETS.fetch(new Request(new URL("/404.html",url)));
+      return new Response(missingPage.body,{status:404,headers:{"Content-Type":"text/html;charset=utf-8","Cache-Control":"no-store"}});
+    }
     const gated=await session(request,{cookies,next:serve,cookieName:"__Host-am-session",access:()=>runWorkspace(new Request(new URL("/api/workspace?action=access",url),{headers:request.headers}))});
     return gated || serve();
   }
