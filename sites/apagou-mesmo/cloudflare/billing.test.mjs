@@ -13,6 +13,7 @@ function setup(){
  sqlite.prepare("INSERT INTO sessions VALUES(?,'qa',1,9999999999)").run(createHash("sha256").update("test").digest("hex"));
  sqlite.exec(readFileSync(new URL("../cloudflare/migration/billing.sql",import.meta.url),"utf8"));
  sqlite.exec(readFileSync(new URL("../cloudflare/migration/billing_events.sql",import.meta.url),"utf8"));
+ sqlite.exec(readFileSync(new URL("./migration/project_references.sql",import.meta.url),"utf8"));
  const db={prepare(sql){const stmt=sqlite.prepare(sql);return{bind(...values){return{first:()=>stmt.get(...values),all:()=>({results:stmt.all(...values)}),run:()=>({meta:stmt.run(...values)})};},first:()=>stmt.get()};},
  async batch(list){sqlite.exec("BEGIN");try{const results=list.map(x=>x.run());sqlite.exec("COMMIT");return results;}catch(e){sqlite.exec("ROLLBACK");throw e;}}};
  return {sqlite,ACCOUNTS:db,MP_MODE:"sandbox",MP_TEST_MEMBER_ID:"qa",MP_TEST_BUYER_EMAIL:"buyer@example.invalid",MP_ACCESS_TOKEN:"fixture",MP_COLLECTOR_ID:"42",MP_WEBHOOK_SECRET:secret};
@@ -104,4 +105,16 @@ test("referência protegida: prévia, duplicatas, escopo, reuso, rotação e rem
  assert.equal(disabled.active,0);
  assert.equal((await post({action:"remove",version:disabled.version})).status,200);
  assert.equal((await (await metering(req(route),env)).json()).reference,null);
+});
+test("recibo avulso mantém somente o escopo e as contagens da execução",async()=>{
+ const env=setup();
+ const data={batch:"id\n001\n1\nX\nX",batch_key:"id",batch_separator:",",exclusions:"id\n001",exclusion_key:"id",exclusion_separator:","};
+ const analysis=await(await metering(req("/api/analysis/csv",data),env)).json();
+ const response=await metering(req("/api/analysis/receipt?run="+analysis.run),env);
+ assert.equal(response.status,200);
+ const receipt=await response.json();
+ assert.equal(receipt.run,analysis.run);
+ assert.deepEqual([receipt.records,receipt.conflicts,receipt.review,receipt.cleared],[4,1,2,1]);
+ assert.equal(receipt.project,"");
+ assert.equal(receipt.csv,undefined);
 });

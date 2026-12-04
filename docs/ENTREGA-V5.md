@@ -46,3 +46,19 @@ As capturas e os fluxos autenticados usam navegador real, conta sintética e D1 
 No resultado da conferência, a ação de consultar a Belle envia somente os quatro totais exibidos e uma pergunta sobre a próxima ação. O usuário inicia esse envio. A identificação de conflitos permanece determinística. A comparação longitudinal de fontes equivalentes e alertas por e-mail após conferências continuam pendentes.
 
 Testes funcionais locais cobriram cadastro, definição e recuperação de senha com transporte de e-mail simulado e rejeição da segunda utilização do link. No navegador, foram exercitados login por senha, perfil, recarga, voltar/avançar e encerramento da sessão. Isso não comprova entrega de e-mail à caixa de entrada.
+
+## Publicação de 4 de dezembro · painel, ferramentas e Guia
+
+| Recurso e estado anterior | Alteração publicada | Verificação | Estado e pendência |
+|---|---|---|---|
+| Início e demonstração existentes | A demonstração com CSV passou para a primeira seção depois da abertura | HTML público, navegação, capturas | Publicado |
+| Painel e consumo existentes | Ação principal ao lado do consumo real; ferramentas organizadas por tarefa | Conta sintética, temas claro e escuro, navegação | Publicado |
+| Conferir, Oficina, Investigar e Evidências existentes | Cabeçalho com ação da ferramenta e ajuda expansível; acesso direto à área de trabalho | Rotas protegidas, primeira pintura, conferência no domínio público | Publicado |
+| Guia existente | Índice, busca e tópicos em áreas separadas | Abertura por navegador, capturas desktop e celular | Publicado |
+| Conta e administrador existentes | Acesso priorizado no celular, navegação do perfil separada, sete grupos expansíveis na administração | Login, perfil, sessão e rota de proprietário em ambiente isolado | Publicado |
+| Conhecer, Notícias, Preços, Assinar e 404 existentes | Navegação do tour, filtros laterais no desktop, comparação de planos, resumo de assinatura e identidade compartilhada | Teste das rotas públicas e protegidas | Publicado; conteúdo de notícias depende das fontes externas |
+| Recibo avulso anteriormente limitado a relatório local | JSON do servidor também para conferências com duas entradas avulsas. O D1 existente armazena as contagens e o escopo. O vínculo ao projeto exige contagens correspondentes ao recibo | Teste SQLite, autorização de consulta e limites de histórico | Funcional nas novas conferências; execuções antigas sem recibo persistido não ganham um retroativamente |
+| Projeto e referência protegida existentes | Teste em produção com recarga, dois lotes e o mesmo identificador de versão da referência | Em 390 px, dois registros produziram um bloqueio; três produziram dois. Ambos tiveram um registro liberado. A requisição enviou apenas o novo lote e a versão | Funcional; projeto de teste removido |
+| Assinatura parcialmente integrada | Aplicação de Assinaturas cadastrada. Gratuito e Premium usam as mesmas ferramentas. Premium custa R$ 19,90 por mês | Testes simulados de notificação, limites, cancelamento e estorno | Homologação no Mercado Pago pendente de acesso às contas de teste e pagamento aprovado no provedor |
+
+O teste de navegador conferiu a primeira renderização e a navegação em 320, 375, 390, 768, 1024, 1280, 1440 e 1920 px. Passaram 23 testes Python e quatro testes de integração em Node. As metas de desempenho em visitantes reais e a conformidade integral com WCAG ainda precisam de medição independente.

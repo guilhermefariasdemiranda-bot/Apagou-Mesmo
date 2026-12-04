@@ -79,8 +79,8 @@ function renderReport(data) {
   explain.dataset.belleQuestion="Explique esta conferência de CSV e a próxima ação. Registros: "+data.total+", bloqueados: "+data.bloqueados+", para revisão: "+data.revisar+", liberados: "+data.sem_conflito+". Considere somente o lote analisado.";
   explain.dataset.questionEn="Explain this CSV check and the next step. Rows: "+data.total+", blocked: "+data.bloqueados+", pending review: "+data.revisar+", cleared: "+data.sem_conflito+". Consider only this batch.";
   const receipt=document.getElementById("receipt");
-  receipt.hidden=!data.reference;
-  if(data.reference)receipt.href="/api/analysis/receipt?"+new URLSearchParams({run:data.run});else receipt.removeAttribute("href");
+  receipt.hidden=!data.run;
+  if(data.run)receipt.href="/api/analysis/receipt?"+new URLSearchParams({run:data.run});else receipt.removeAttribute("href");
   filtered = data.csv;
   document.querySelector("#download").hidden = filtered === null;
   result.hidden = false;

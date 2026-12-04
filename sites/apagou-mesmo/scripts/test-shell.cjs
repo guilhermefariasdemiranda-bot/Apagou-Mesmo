@@ -33,7 +33,7 @@ function geometry() {
       if(!file.startsWith(path.join(root,"dist")+path.sep)||!fs.existsSync(file)||!fs.statSync(file).isFile())return new Response(null,{status:404});
       return new Response(fs.readFileSync(file),{headers:{"content-type":mime[path.extname(file)]||"application/octet-stream"}});
     }}}]});
-  let browser;
+  let browser,closing=false;
   try{
     const db=await mf.getD1Database("ACCOUNTS");
     for(const name of ["staging","accounts","project_references","google","login_events","plan_grants","plan_revocations","billing","project_checks","billing_events"]){
@@ -73,7 +73,7 @@ function geometry() {
           if(responseHeaders.location?.startsWith(workerOrigin))responseHeaders.location=origin+responseHeaders.location.slice(workerOrigin.length);
           await route.fulfill({status:res.status,headers:responseHeaders,body:Buffer.from(await res.arrayBuffer())});
         }catch(error){
-          if(!page.isClosed())throw error;
+          if(!closing && !page.isClosed())throw error;
         }
       });
       async function check(slug,workspace,viaLink=false,hash=""){
@@ -155,5 +155,5 @@ function geometry() {
       console.log(width+"px: stable first paint and navigation across public and protected pages");
       await ctx.close();
     }
-  }finally{await browser?.close();await mf.dispose();}
+  }finally{closing=true;await browser?.close();await mf.dispose();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

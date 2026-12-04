@@ -95,8 +95,8 @@ export default {
       tagCheck:async(id,data)=>{
         const s=data?.summary;
         if(typeof data?.name!=="string"||!data.name.trim()||data.name.trim().length>80||typeof data.run!=="string"||!s||![s.total,s.bloqueados,s.revisar,s.sem_conflito].every(x=>Number.isSafeInteger(x)&&x>=0)||s.revisar+s.sem_conflito+s.bloqueados!==s.total)return false;
-        const row=await db.prepare("SELECT 1 FROM analysis_runs WHERE member=? AND request=? AND kind='csv' AND records=? AND conflicts=?").bind(id,data.run,s.total,s.bloqueados).first();
-        if(!row)return false;
+        const row=await db.prepare("SELECT p.review,p.cleared FROM analysis_runs r JOIN project_receipts p ON p.member=r.member AND p.run=r.request WHERE r.member=? AND r.request=? AND r.kind='csv' AND records=? AND conflicts=?").bind(id,data.run,s.total,s.bloqueados).first();
+        if(!row || row.review!==s.revisar || row.cleared!==s.sem_conflito)return false;
         await db.prepare("INSERT OR IGNORE INTO project_checks VALUES(?,?,?,?,?)").bind(id,data.name.trim(),data.run,s.revisar,s.sem_conflito).run();
         return true;
       },

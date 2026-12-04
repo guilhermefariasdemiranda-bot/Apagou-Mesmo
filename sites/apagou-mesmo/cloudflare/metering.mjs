@@ -94,7 +94,7 @@ export async function metering(request,env){
 
  if(!plan.active)writes.push(db.prepare("DELETE FROM analysis_runs WHERE member=? AND paid=0 AND seq NOT IN (SELECT seq FROM analysis_runs WHERE member=? ORDER BY seq DESC LIMIT ?) AND changes()>0").bind(user.id,user.id,cfg.history));
  if(reference)writes.push(db.prepare("INSERT INTO project_checks(member,project,run,review,cleared) SELECT ?,?,?,?,? WHERE EXISTS(SELECT 1 FROM analysis_runs WHERE member=? AND request=?)").bind(user.id,projectName,run,result.revisar,result.sem_conflito,user.id,run));
- if(reference)writes.push(db.prepare("INSERT INTO project_receipts(member,run,project,version,origin,rules,review,cleared) SELECT ?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM analysis_runs WHERE member=? AND request=?)").bind(user.id,run,reference.project,reference.version,reference.origin,"csv-1",result.revisar,result.sem_conflito,user.id,run));
+ if(kind==="csv")writes.push(db.prepare("INSERT INTO project_receipts(member,run,project,version,origin,rules,review,cleared) SELECT ?,?,?,?,?,?,?,? WHERE EXISTS(SELECT 1 FROM analysis_runs WHERE member=? AND request=?)").bind(user.id,run,reference?.project||"",reference?.version||run,reference?.origin||"Lista CSV enviada nesta conferência","csv-1",result.revisar,result.sem_conflito,user.id,run));
  const [insert]=await db.batch(writes);
  if(!insert.meta.changes && reference && !(await db.prepare("SELECT 1 WHERE "+snapshotGuard).bind(...scopeValues).first()))return json({detail:"O projeto ou a referência mudou durante a conferência. Selecione o projeto novamente."},409);
  return insert.meta.changes?json({...result,run,reference,at:now,rulesVersion:"csv-1"}):json({detail:"Limite mensal atingido. Consulte Minha assinatura."},429);
